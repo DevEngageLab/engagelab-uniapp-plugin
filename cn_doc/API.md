@@ -583,6 +583,31 @@ mtpushModule.setEnableUdp(false);
 
 ## 设置数据采集控制（仅 Android）
 
+### API - setThirdConfig(Object)
+
+**仅 Android 支持。** 每次应用启动时，在 `initPushService()` 或 `initPushServiceWithOptions()` 之前调用 `setThirdConfig(thirdConfig)`。iOS 调用无操作。
+
+| 厂商 | 可选对象参数键 | 参数值前缀 |
+| --- | --- | --- |
+| 小米 | `XIAOMI_APPID`、`XIAOMI_APPKEY` | `MI-` |
+| 魅族 | `MEIZU_APPID`、`MEIZU_APPKEY` | `MZ-` |
+| OPPO | `OPPO_APPID`、`OPPO_APPKEY`、`OPPO_APPSECRET` | `OP-` |
+
+只填写实际接入的厂商，每组提供完整、非空、带前缀的字符串。SDK 优先使用完整且格式正确的代码参数，否则整组回退到该厂商在 `AndroidManifest.xml` 中的配置（由原生插件参数生成）。各厂商独立判断，空对象使用全部清单参数。
+
+```javascript
+mtpushModule.setThirdConfig({
+  XIAOMI_APPID: "MI-your-xiaomi-app-id",
+  XIAOMI_APPKEY: "MI-your-xiaomi-app-key",
+  MEIZU_APPID: "MZ-your-meizu-app-id",
+  MEIZU_APPKEY: "MZ-your-meizu-app-key",
+  OPPO_APPID: "OP-your-oppo-app-id",
+  OPPO_APPKEY: "OP-your-oppo-app-key",
+  OPPO_APPSECRET: "OP-your-oppo-app-secret"
+});
+mtpushModule.initPushService();
+```
+
 ### API - setCollectControl(Object)
 
 在 SDK 初始化前设置数据采集控制（如是否采集 GAID）。**仅 Android。** 必须在 `initPushService()` 之前调用。

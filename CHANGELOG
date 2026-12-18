@@ -1,3 +1,8 @@
+V1.2.6 (2026-12-18)
+- Android SDK 及厂商插件同步至 5.5.5，iOS SDK 升级至 5.5.3。
+- 新增 Android `setThirdConfig(thirdConfig)`，支持初始化前通过代码配置小米、魅族和 OPPO 厂商通道。
+- 同步原生 SDK 的已知问题修复。
+
 V1.2.5 (2026-10-27)
 - Android 主 SDK 及厂商插件同步至 Maven 正式发布的 5.5.3 制品，iOS SDK 保持 5.4.4。
 - 新增 `requestVivoSubscribeChannel(channelIds)`；最终订阅结果通过 `addCommandResultListener` 返回（`cmd = 2013`）。

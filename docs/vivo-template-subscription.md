@@ -10,6 +10,6 @@ plugin.requestVivoSubscribeChannel(channelIds)
 
 通过原有 `onCommandResult` 事件接收最终结果：`cmd=2013`，`errorCode` 为操作结果，`extra` 中保留 `operate_result` 与 `channel_operations`。渠道项使用厂商字段 `channelId`、`operation`，`operation=1` 表示允许、`2` 表示拒绝。以各渠道最终结果为准。桥接调用成功或弹窗启动成功不能视为授权成功。
 
-SDK 与插件必须同窗口升级。Gradle 插件工程可通过 `engagelabSdkVersion` 属性选择新 SDK 版本；UTS 更新 `utssdk/app-android/config.json` 的 SDK 依赖；UniApp 替换工程及离线插件的主包和 vivo AAR。Android 主 SDK 与 vivo 包使用 5.5.3；Maven 依赖在正式制品发布后可解析。
+SDK 与插件必须同窗口升级。Gradle 插件工程可通过 `engagelabSdkVersion` 属性选择新 SDK 版本；UTS 更新 `utssdk/app-android/config.json` 的 SDK 依赖；UniApp 替换工程及离线插件的主包和 vivo AAR。Android 主 SDK 与 vivo 包需保持版本一致且为 5.5.3 及以上；本插件使用 5.5.5。
 
 验证：允许、拒绝、返回、超时、重复请求、无前台 Activity、不支持的 vivo 系统、非 vivo 静默，以及小米既有订阅回归。

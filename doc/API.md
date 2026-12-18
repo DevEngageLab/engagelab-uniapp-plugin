@@ -538,6 +538,31 @@ mtpushModule.setEnableUdp(false);
 
 ## Set Collect Control (Android)
 
+### API - setThirdConfig(Object)
+
+**Android only.** Call `setThirdConfig(thirdConfig)` on every application launch before `initPushService()` or `initPushServiceWithOptions()`. The iOS implementation performs no operation.
+
+| Vendor | Optional object keys | Value prefix |
+| --- | --- | --- |
+| Xiaomi | `XIAOMI_APPID`, `XIAOMI_APPKEY` | `MI-` |
+| Meizu | `MEIZU_APPID`, `MEIZU_APPKEY` | `MZ-` |
+| OPPO | `OPPO_APPID`, `OPPO_APPKEY`, `OPPO_APPSECRET` | `OP-` |
+
+Provide complete parameter groups with nonempty string values. The SDK uses a valid code-configured group first, otherwise it uses the full group from `AndroidManifest.xml` (generated from the native plugin parameters). Vendor groups are independent. An empty object keeps all manifest settings.
+
+```javascript
+mtpushModule.setThirdConfig({
+  XIAOMI_APPID: "MI-your-xiaomi-app-id",
+  XIAOMI_APPKEY: "MI-your-xiaomi-app-key",
+  MEIZU_APPID: "MZ-your-meizu-app-id",
+  MEIZU_APPKEY: "MZ-your-meizu-app-key",
+  OPPO_APPID: "OP-your-oppo-app-id",
+  OPPO_APPKEY: "OP-your-oppo-app-key",
+  OPPO_APPSECRET: "OP-your-oppo-app-secret"
+});
+mtpushModule.initPushService();
+```
+
 ### API - setCollectControl(Object)
 
 Control data collection (e.g. GAID) before SDK initialization. **Android only.** Must be called before `initPushService()`.

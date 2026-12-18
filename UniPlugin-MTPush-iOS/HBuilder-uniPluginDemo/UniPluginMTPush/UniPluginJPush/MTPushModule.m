@@ -48,6 +48,7 @@ UNI_EXPORT_METHOD(@selector(getRegistrationID:))
 UNI_EXPORT_METHOD(@selector(setTcpSSL:))
 UNI_EXPORT_METHOD(@selector(setEnableResetOnDeviceChange:))
 UNI_EXPORT_METHOD(@selector(setEnableUdp:))
+UNI_EXPORT_METHOD(@selector(setThirdConfig:))
 
 #pragma -
 
@@ -114,6 +115,11 @@ UNI_EXPORT_METHOD(@selector(setEnableUdp:))
 - (void)setEnableResetOnDeviceChange:(BOOL)enable {
     [self logger:@"setEnableResetOnDeviceChange" log:(enable?@"true":@"false")];
     [MTPushService enableResetOnDeviceChange:enable];
+}
+
+// Android vendor channel configuration is unavailable on iOS.
+- (void)setThirdConfig:(NSDictionary *)thirdConfig {
+    (void)thirdConfig;
 }
 
 // 设置是否允许使用 UDP

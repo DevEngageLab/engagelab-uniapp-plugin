@@ -109,6 +109,27 @@ public class MTPushModule extends UniDestroyableModule {
     }
 
     /**
+     * Configure Android vendor channels before SDK initialization.
+     */
+    @UniJSMethod(uiThread = true)
+    public void setThirdConfig(JSONObject thirdConfig) {
+        if (thirdConfig == null) {
+            MTLogger.e("setThirdConfig requires an object");
+            return;
+        }
+        String[] keys = {"XIAOMI_APPID", "XIAOMI_APPKEY", "MEIZU_APPID", "MEIZU_APPKEY",
+                "OPPO_APPID", "OPPO_APPKEY", "OPPO_APPSECRET"};
+        Bundle config = new Bundle();
+        for (String key : keys) {
+            Object value = thirdConfig.get(key);
+            if (value instanceof String) {
+                config.putString(key, (String) value);
+            }
+        }
+        MTPushPrivatesApi.setThirdConfig(config);
+    }
+
+    /**
      * 设置数据采集控制，需在 initPushService 之前调用。
      * @param readableMap 可选参数：gaid(Boolean) - 是否采集 GAID；aid(Boolean) - 是否采集 AndroidId
      */

@@ -26,6 +26,18 @@
 			// mtpushModule.setCountryCode("US");
 			// mtpushModule.setTcpSSL(true)
 			mtpushModule.setLoggerEnable(true);
+			// #ifdef APP-ANDROID
+			// 按实际接入的厂商填写完整参数组；空对象继续使用清单配置。
+			mtpushModule.setThirdConfig({
+				// XIAOMI_APPID: "MI-your-xiaomi-app-id",
+				// XIAOMI_APPKEY: "MI-your-xiaomi-app-key",
+				// MEIZU_APPID: "MZ-your-meizu-app-id",
+				// MEIZU_APPKEY: "MZ-your-meizu-app-key",
+				// OPPO_APPID: "OP-your-oppo-app-id",
+				// OPPO_APPKEY: "OP-your-oppo-app-key",
+				// OPPO_APPSECRET: "OP-your-oppo-app-secret"
+			});
+			// #endif
 			// 初始化方式一：AppKey 已在插件配置中填写时使用。
 			// mtpushModule.initPushService();
 
